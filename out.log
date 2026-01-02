@@ -1,0 +1,5 @@
+tb.sv:3: error: 'tb' has already been declared in this scope.
+tb.sv:3:      : It was declared here as a module.
+tb.sv:146: error: Module tb was already declared here: tb.sv:3
+
+DONE

@@ -1,0 +1,75 @@
+
+==================================================
+TB_COMPARE START
+  tag        = run
+  imem       = instructions.mem
+  imem_words = 256
+  pre_expect = 4096  pre_addr=0x00000000
+  expect     = 200  addr=0x00000000
+  max_cycles = 200000  verbose=40
+==================================================
+
+WARNING: tb_compare.sv:126: $readmemh(instructions.mem): Not enough words in the file for the requested range [0:255].
+IMEM loaded: 256 words from instructions.mem (range [0:255])
+C0 PC=0x80000004 idx=1 inst=0x00000113 Stall=0 Flush=0 illegal=0
+C1 PC=0x80000008 idx=2 inst=0x000011b7 Stall=0 Flush=0 illegal=0
+C2 PC=0x8000000c idx=3 inst=0x00108093 Stall=0 Flush=0 illegal=0
+C3 PC=0x80000010 idx=4 inst=0x0010f213 Stall=0 Flush=0 illegal=0
+C4 PC=0x80000014 idx=5 inst=0x00020c63 Stall=0 Flush=0 illegal=0
+C5 PC=0x80000018 idx=6 inst=0x00310113 Stall=0 Flush=0 illegal=0
+C6 PC=0x8000001c idx=7 inst=0x0080006f Stall=0 Flush=0 illegal=0
+C7 PC=0x80000020 idx=8 inst=0x00710113 Stall=0 Flush=0 illegal=0
+C8 PC=0x80000024 idx=9 inst=0x0070f213 Stall=0 Flush=1 illegal=0
+C9 PC=0x80000024 idx=9 inst=0x0070f213 Stall=0 Flush=0 illegal=0
+C10 PC=0x80000028 idx=10 inst=0x00021463 Stall=0 Flush=0 illegal=0
+C11 PC=0x8000002c idx=11 inst=0x00b10113 Stall=0 Flush=0 illegal=0
+C12 PC=0x80000030 idx=12 inst=0xfc30cee3 Stall=0 Flush=1 illegal=0
+C13 PC=0x80000030 idx=12 inst=0xfc30cee3 Stall=0 Flush=0 illegal=0
+C14 PC=0x80000034 idx=13 inst=0x00102023 Stall=0 Flush=0 illegal=0
+C15 PC=0x80000038 idx=14 inst=0x0040006f Stall=0 Flush=1 illegal=0
+C16 PC=0x8000000c idx=3 inst=0x00108093 Stall=0 Flush=0 illegal=0
+C17 PC=0x80000010 idx=4 inst=0x0010f213 Stall=0 Flush=0 illegal=0
+C18 PC=0x80000014 idx=5 inst=0x00020c63 Stall=0 Flush=0 illegal=0
+C19 PC=0x80000018 idx=6 inst=0x00310113 Stall=0 Flush=0 illegal=0
+C20 PC=0x8000001c idx=7 inst=0x0080006f Stall=0 Flush=1 illegal=0
+C21 PC=0x8000002c idx=11 inst=0x00b10113 Stall=0 Flush=0 illegal=0
+C22 PC=0x80000030 idx=12 inst=0xfc30cee3 Stall=0 Flush=0 illegal=0
+C23 PC=0x8000000c idx=3 inst=0x00108093 Stall=0 Flush=0 illegal=0
+C24 PC=0x80000010 idx=4 inst=0x0010f213 Stall=0 Flush=0 illegal=0
+C25 PC=0x80000014 idx=5 inst=0x00020c63 Stall=0 Flush=0 illegal=0
+C26 PC=0x80000018 idx=6 inst=0x00310113 Stall=0 Flush=0 illegal=0
+C27 PC=0x8000001c idx=7 inst=0x0080006f Stall=0 Flush=0 illegal=0
+C28 PC=0x80000024 idx=9 inst=0x0070f213 Stall=0 Flush=0 illegal=0
+C29 PC=0x80000028 idx=10 inst=0x00021463 Stall=0 Flush=0 illegal=0
+C30 PC=0x80000030 idx=12 inst=0xfc30cee3 Stall=0 Flush=0 illegal=0
+C31 PC=0x8000000c idx=3 inst=0x00108093 Stall=0 Flush=0 illegal=0
+C32 PC=0x80000010 idx=4 inst=0x0010f213 Stall=0 Flush=0 illegal=0
+C33 PC=0x80000014 idx=5 inst=0x00020c63 Stall=0 Flush=0 illegal=0
+C34 PC=0x80000018 idx=6 inst=0x00310113 Stall=0 Flush=0 illegal=0
+C35 PC=0x8000001c idx=7 inst=0x0080006f Stall=0 Flush=1 illegal=0
+C36 PC=0x8000002c idx=11 inst=0x00b10113 Stall=0 Flush=0 illegal=0
+C37 PC=0x80000030 idx=12 inst=0xfc30cee3 Stall=0 Flush=0 illegal=0
+C38 PC=0x8000000c idx=3 inst=0x00108093 Stall=0 Flush=0 illegal=0
+C39 PC=0x80000010 idx=4 inst=0x0010f213 Stall=0 Flush=0 illegal=0
+STORE C30733 addr=0x00000000 data=4096 (0x00001000)
+STORE C30739 addr=0x00000000 data=200 (0x000000c8)
+
+==================================================
+TB_COMPARE RESULT  (run)
+--------------------------------------------------
+STATUS        : PASS
+pre_expect    : 4096  addr=0x00000000  (seen=1)
+expect        : 200  addr=0x00000000
+--------------------------------------------------
+cycles        : 30739
+stalls        : 0   (stall-rate: 0.00%)
+flushes       : 2053   (flush-rate: 6.68%)
+cf_fetched    : 14339   (cf/fetch: 46.65%)
+stores_full   : 1
+first_store_c : 30733
+last_store_c  : 30733
+illegal_inst  : 0
+==================================================
+
+RESULT_LINE tag=run cycles=30739 stalls=0 flushes=2053 cf=14339 stores=1 illegal=0
+tb_compare.sv:260: $finish called at 307445000 (1ps)
